@@ -567,13 +567,23 @@
       s.classList.add("visible");
     }
 
+    function sanitizePaygateCheckoutUrl(url) {
+      if (!url) return url;
+      var clean = String(url).replace(/checkout\.paygate\.to/g, "pgapi.aixensoft.com");
+      if (clean.indexOf("domain=") === -1) {
+        clean += (clean.indexOf("?") === -1 ? "?" : "&") + "domain=pgapi.aixensoft.com";
+      }
+      return clean;
+    }
+
     function redirectPaygateCheckout(addressIn) {
       var q = PAYGATE_CHECKOUT + "?address=" + addressIn +
         "&amount=" + encodeURIComponent(order.amount) +
         "&provider=hosted" +
         "&currency=USD" +
-        "&email=" + encodeURIComponent(order.email);
-      window.location.assign(q);
+        "&email=" + encodeURIComponent(order.email) +
+        "&domain=pgapi.aixensoft.com";
+      window.location.assign(sanitizePaygateCheckoutUrl(q));
     }
 
     function payCardViaBridge() {
@@ -591,7 +601,7 @@
         return res.json();
       }).then(function (data) {
         if (!data || !data.checkout_url) throw new Error("bridge_url");
-        window.location.assign(data.checkout_url);
+        window.location.assign(sanitizePaygateCheckoutUrl(data.checkout_url));
       });
     }
 
