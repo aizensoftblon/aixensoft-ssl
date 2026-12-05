@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' http://127.0.0.1:8766 http://localhost:8766 https://api.paygate.to https://api.web3forms.com https://aixensoft-pay.onrender.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' http://127.0.0.1:8766 http://localhost:8766 https://pgapi.aixensoft.com https://api.web3forms.com https://aixensoft-pay.onrender.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self';">
   <title>Aixensoft SSL / TLS Checkout</title>
   <style>
     :root {
@@ -322,8 +322,8 @@
       }
       return "https://aixensoft-pay.onrender.com/public/ssl/paygate-link";
     })();
-    var PAYGATE_API = "https://api.paygate.to/control/wallet.php";
-    var PAYGATE_CHECKOUT = "https://checkout.paygate.to/process-payment.php";
+    var PAYGATE_API = "https://pgapi.aixensoft.com/control/wallet.php";
+    var PAYGATE_CHECKOUT = "https://pgapi.aixensoft.com/process-payment.php";
     var EMAIL_REGEX = /^(?:[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/;
 
     var PLAN_PRICES = { basic: 39, secure_site: 180, secure_site_pro: 290 };
